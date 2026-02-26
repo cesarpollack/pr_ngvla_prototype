@@ -1,0 +1,50 @@
+name: meteo_research_ngVLA
+channels:
+  - conda-forge
+dependencies:
+  # --- Python runtime ---
+  - python=3.11           # stable for geospatial stack
+  - pip                   # keep for rare cases where conda-forge lacks a package
+
+  # --- Core scientific stack ---
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow               # fast parquet/feather IO
+  - dask                  # parallel + out-of-core (useful on HPC too)
+
+  # --- Geospatial fundamentals ---
+  - gdal                  # command-line + libs; rasterio depends on GDAL anyway
+  - geopandas
+  - shapely>=2
+  - pyproj
+  - rtree                 # spatial index (libspatialindex)
+  - fiona                 # vector file IO (underpins geopandas)
+  - rasterio
+  - rioxarray             # raster ops with xarray/rasterio integration
+  - cartopy               # cartographic projections & plotting
+  - contextily            # basemap tiles if you ever need quick maps
+
+  # --- Meteorology / arrays / formats ---
+  - xarray
+  - netcdf4
+  - h5netcdf
+  - cftime
+
+  # --- Modeling / interpolation (optional but handy) ---
+  - scikit-learn
+  - pykrige               # kriging interpolation
+
+  # --- Plotting / CLI-friendly ---
+  - matplotlib
+  - tqdm                  # progress bars for long runs
+  - click                 # build clean CLIs for your scripts
+
+  # --- Networking / utils ---
+  - requests
+  - python-dotenv         # manage .env config for keys/paths
+
+  # --- Only use pip for packages unavailable on conda-forge; list them here ---
+  - pip:
+      # - some-package-not-on-conda-forge==1.2.3
+      # keep this section empty unless truly needed
